@@ -1,6 +1,6 @@
 # Chicago Potholes — Methods
 
-<!-- gen:methods-version -->**Version 0.5.1** · reader edition · applies to the release built from the 2026-09-26 snapshot<!-- /gen:methods-version -->
+<!-- gen:methods-version -->**Version 0.5.1** · reader edition · applies to the release built from the 2026-12-08 snapshot<!-- /gen:methods-version -->
 
 This is the reader edition of the project's methods specification. It carries every definition, filter, threshold and class-break rule of the specification the pipeline is built from, at the same version, and leaves out only references to the private working repository. When one changes, both change in the same version.
 
@@ -712,6 +712,7 @@ Every published release, oldest first. The first hash is the SHA-256 of the rele
 | 2026-09-23 | 0.5 | 2026-09-21 |  | `2c3e4722d349e24ce824e813bd89082e24f1b7938ca92d9570237b2b81d525ab` | — | Adds facts.json and the two summary tables. No figure changed; every other data file except qa_report.json is byte-identical to 2026-09-22. |
 | 2026-09-24 | 0.5 | 2026-09-21 |  | `3bf5e617a56a2733dc5339d478333e6a9171060692055d200223707e0520488e` | `dffbe4e119eaaa7e27845f3d2d489bec6c798427b703cc1365a2b3da013df27d` | Adds the V7b open-share threshold to facts.json and publishes the files of the map under site/, with site/checksums.sha256. Same snapshot, validation not rerun; every data file except facts.json and qa_report.json is byte-identical to 2026-09-23. |
 | 2026-09-26 | 0.5.1 | 2026-09-26 | [10.5281/zenodo.22972212](https://doi.org/10.5281/zenodo.22972212) | `db3a901cf1fac3a5f4acc1566a5996b8454505cc67d1e207264ea3252938febf` | `11c3c7af84e0d9c31f21b645a80b6f716e3c1b2e705b5275a79fa2b35b58eedf` | Methods 0.5.1, from a new snapshot: V1c compares the snapshot with portal counts recorded at the pull, and the release adds the ytd_window, D7 and warning-line facts, caveat C-WARDPOP and site/data/city_series.json (§13). |
+| 2026-12-08 | 0.5.1 | 2026-12-08 |  | `093fe65d4424e3a75d687baaaafe82904136289172df641ae5b0b537adab07d1` | `da7413234f666efe20c7eea635a1d4cb6938146d3e1e51e6cf7e694f0bdf903a` | From a new snapshot (records through 2026-12-05), same methods: the year-to-date window moves to Jan 1–Oct 31, and V7b fails in 16 cohorts (eight year-to-date cohorts added, four earlier ones now pass). |
 <!-- /gen:release-history -->
 
 ---

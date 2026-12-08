@@ -27,7 +27,7 @@
   {
    "id": "D4",
    "check": "Patch completion minus 311 close, linked pairs",
-   "result": "99.95% within 60 seconds; 100.0% within a day (n = 234,966)",
+   "result": "99.95% within 60 seconds; 100.0% within a day (n = 239,305)",
    "threshold": "report only",
    "status": "report only",
    "decision": "patch_* is 311 close time on the linked subset, not an independent clock; disclosed"
@@ -35,7 +35,7 @@
   {
    "id": "D5",
    "check": "Lake Shore Drive share of fill_n",
-   "result": "0.595%",
+   "result": "0.587%",
    "threshold": "> 0.5% adds LSD",
    "status": "tripped",
    "decision": "Lake Shore Drive is in both the per-mile numerators and the street-mile denominator, although it is class 1 (limited access)"
@@ -43,10 +43,10 @@
   {
    "id": "D6",
    "check": "311 points snapped to a centerline within 100 ft",
-   "result": "93.69%",
+   "result": "93.67%",
    "threshold": ">= 97.0%",
    "status": "not met",
-   "decision": "100 ft radius kept; the 6.31% unsnapped are road_class other_unsnapped: counted in per-mile numerators, absent from the __arterial/__local variants"
+   "decision": "100 ft radius kept; the 6.33% unsnapped are road_class other_unsnapped: counted in per-mile numerators, absent from the __arterial/__local variants"
   },
   {
    "id": "D7",
@@ -109,14 +109,14 @@
      "as_defined": 20911,
      "with_crew": 29612,
      "with_salesforce": 21407,
-     "raw_dup_flag": 19402
+     "raw_dup_flag": 19413
     },
     {
      "yr": 2026,
-     "as_defined": 27352,
-     "with_crew": 34226,
-     "with_salesforce": 27802,
-     "raw_dup_flag": 25870
+     "as_defined": 30691,
+     "with_crew": 38083,
+     "with_salesforce": 31170,
+     "raw_dup_flag": 28950
     }
    ],
    "decision": "published as a methods note"
@@ -217,7 +217,7 @@
    "id": "V1c",
    "check": "Citywide totals equal the portal's SoQL aggregates recorded at pull time (exact for closed years; the partial year within 0.5%)",
    "status": "PASS",
-   "detail": "16 year totals compared with the record taken 2026-09-26T00:50:17+00:00; 0 differ: none"
+   "detail": "16 year totals compared with the record taken 2026-12-08T02:25:33+00:00; 0 differ: none"
   },
   {
    "id": "V2",
@@ -229,7 +229,7 @@
    "id": "V3",
    "check": "Geography loss <= 1.5% per count metric per CY",
    "status": "FAIL",
-   "detail": "12 cell(s) over 1.5%: crew_n CY2021 ward2023 2.164%; rpt_n CY2019 ward2023 2.107%; rpt_n CY2019 community_area 2.095%; crew_n CY2021 community_area 2.04%; crew_n CY2022 community_area 1.95%; crew_n CY2022 ward2023 1.94%; crew_n CY2026 ward2023 1.8%; staff_n CY2019 community_area 1.775%; staff_n CY2019 ward2023 1.775%; crew_n CY2026 community_area 1.756%; rpt_all_n CY2019 ward2023 1.675%; rpt_all_n CY2019 community_area 1.66%",
+   "detail": "12 cell(s) over 1.5%: crew_n CY2021 ward2023 2.164%; rpt_n CY2019 ward2023 2.107%; rpt_n CY2019 community_area 2.095%; crew_n CY2021 community_area 2.04%; crew_n CY2022 community_area 1.95%; crew_n CY2022 ward2023 1.94%; crew_n CY2026 ward2023 1.823%; crew_n CY2026 community_area 1.796%; staff_n CY2019 community_area 1.775%; staff_n CY2019 ward2023 1.775%; rpt_all_n CY2019 ward2023 1.675%; rpt_all_n CY2019 community_area 1.66%",
    "accepted": "Restored to METHODS' 1.5% cap (a config change before the 0.3 release had raised it to 2.25% without a changelog entry). These count-years exceed it and are published as they are, with each loss in join_loss: 2019 is the 311 system's first full year and is kept off the map; crew_n and staff_n are City-entered records outside demand and never mapped; CY2026 is a partial year.",
    "accepted_cells": 12
   },
@@ -261,15 +261,15 @@
    "id": "V7b",
    "check": "KM p50 within 0.5 day of the completed-only p50 where under 0.5% of the cohort is open",
    "status": "FAIL",
-   "detail": "2398 cohorts tested, 12 outside tolerance: [('community_area', '29', 'CY2023', 'close', 13.6, 12.97), ('ward2023', '18', 'CY2024', 'close', 10.7, 10.13), ('ward2023', '24', 'CY2024', 'close', 32.0, 31.11), ('community_area', '42', 'CY2024', 'close', 14.1, 12.99), ('community_area', '22', 'CY2025', 'close', 32.6, 32.02), ('ward2023', '34', 'CY2025', 'close', 9.7, 9.03), ('ward2023', '5', 'CY2023-2025', 'close', 14.8, 14.24), ('ward2023', '16', 'CY2023-2025', 'alley_close', 43.8, 43.13), ('ward2023', '29', 'CY2023-2025', 'alley_close', 52.0, 51.03), ('ward2023', '21', 'CY2020-2025', 'alley_close', 17.9, 17.11), ('ward2023', '29', 'CY2020-2025', 'alley_close', 39.2, 38.29), ('ward2023', '4', 'CY2020-2025', 'alley_close', 21.8, 21.03)]",
+   "detail": "2623 cohorts tested, 16 outside tolerance: [('community_area', '29', 'CY2023', 'close', 13.6, 12.97), ('community_area', '42', 'CY2024', 'close', 14.1, 12.99), ('ward2023', '18', 'CY2024', 'close', 10.7, 10.13), ('ward2023', '5', 'CY2023-2025', 'close', 14.8, 14.24), ('ward2023', '29', 'CY2023-2025', 'alley_close', 52.0, 51.03), ('ward2023', '29', 'CY2020-2025', 'alley_close', 39.2, 38.29), ('ward2023', '21', 'CY2020-2025', 'alley_close', 17.9, 17.11), ('ward2023', '4', 'CY2020-2025', 'alley_close', 21.8, 21.03), ('community_area', '25', 'YTD2020-10', 'alley_close', 22.8, 22.02), ('ward2023', '28', 'YTD2020-10', 'alley_close', 8.1, 7.14), ('community_area', '16', 'YTD2023-10', 'close', 24.6, 23.62), ('community_area', '24', 'YTD2025-10', 'close', 32.7, 31.99), ('community_area', '64', 'YTD2025-10', 'close', 12.8, 11.94), ('ward2023', '24', 'YTD2025-10', 'close', 79.3, 78.72), ('ward2023', '13', 'YTD2025-10', 'close', 12.7, 11.94), ('ward2023', '30', 'YTD2026-10', 'close', 30.7, 30.11)]",
    "accepted": "KM is correct in every listed cohort (V7c: its median is the closed order statistic at rank ceil(n/2) with the one or two open reports counted). The completed-only median is one rank lower, and in these cohorts adjacent closing times are more than 0.5 day apart, so the 0.5-day tolerance cannot hold. The tolerance is kept as METHODS states it.",
-   "accepted_cells": 12
+   "accepted_cells": 16
   },
   {
    "id": "V7c",
    "check": "KM p50 equals the closed-report order statistic at rank ceil(n/2), n counting open reports, in every V7b cohort whose open reports are all censored after the median",
    "status": "PASS",
-   "detail": "2398 cohorts tested exactly, 0 differ: []"
+   "detail": "2623 cohorts tested exactly, 0 differ: []"
   },
   {
    "id": "V8",
@@ -323,7 +323,7 @@
    "id": "V11a",
    "check": "Two builds of the same snapshot and code are byte-identical",
    "status": "PASS",
-   "detail": "25 release files byte-identical to an earlier build of snapshot 2026-09-26T004723Z (qa_report.json excluded: it records live portal queries)"
+   "detail": "25 release files byte-identical to an earlier build of snapshot 2026-12-08T020529Z (qa_report.json excluded: it records live portal queries)"
   },
   {
    "id": "V11c",
@@ -342,14 +342,8 @@
   {
    "id": "V1d",
    "check": "Current partial year differs from its pull-time aggregate (within the V1c tolerance)",
-   "status": "ok",
-   "detail": ""
-  },
-  {
-   "id": "V1e",
-   "check": "Live portal differs from the pull-time aggregates beyond the V1c rule (any closed-year change, or the partial year beyond the tolerance)",
-   "status": "ok",
-   "detail": "queried 2026-09-26T03:51:38+00:00; phf_rows 2026: at pull 53,684 vs live 53,686 (-0.004%)"
+   "status": "WARN",
+   "detail": "phf_rows 2026: ours 59,703 vs at pull 59,792 (-0.149%)"
   },
   {
    "id": "REF",
@@ -361,37 +355,37 @@
    "id": "V3w",
    "check": "Geography loss over 1.0% (and within the V3 cap)",
    "status": "WARN",
-   "detail": "crew_n CY2019 community_area 1.353%; crew_n CY2019 ward2023 1.353%; crew_n CY2020 community_area 1.432%; crew_n CY2020 ward2023 1.432%; crew_n CY2025 community_area 1.194%; crew_n CY2025 ward2023 1.194%; rpt_n CY2026 community_area 1.027%; rpt_n CY2026 ward2023 1.038%"
+   "detail": "crew_n CY2019 community_area 1.353%; crew_n CY2019 ward2023 1.353%; crew_n CY2020 community_area 1.432%; crew_n CY2020 ward2023 1.432%; crew_n CY2025 community_area 1.194%; crew_n CY2025 ward2023 1.194%; rpt_n CY2026 community_area 1.0%; rpt_n CY2026 ward2023 1.01%"
   },
   {
    "id": "W1",
    "check": "Citywide rpt_dup_share moves > 15 pts from the prior year",
    "status": "ok",
-   "detail": "CY2021 +0.5 pts; CY2022 +10.9 pts; CY2023 -11.3 pts; CY2024 +9.1 pts; CY2025 +9.5 pts; YTD2026-08 -1.0 pts"
+   "detail": "CY2021 +0.5 pts; CY2022 +10.9 pts; CY2023 -11.3 pts; CY2024 +9.1 pts; CY2025 +9.5 pts; YTD2026-10 -0.3 pts"
   },
   {
    "id": "W2",
    "check": "Citywide crew_logged share of non-duplicate PHF moves > 10 pts from the prior year",
-   "status": "ok",
-   "detail": "2021 +0.3 pts; 2022 -6.6 pts; 2023 +9.5 pts; 2024 -3.0 pts; 2025 +2.5 pts; 2026 -9.8 pts"
+   "status": "WARN",
+   "detail": "2021 +0.3 pts; 2022 -6.6 pts; 2023 +9.5 pts; 2024 -3.0 pts; 2025 +2.5 pts; 2026 -10.4 pts"
   },
   {
    "id": "W3",
    "check": "Mapped geography-year with EXTREME_FILL",
    "status": "WARN",
-   "detail": "56 cell(s) on community areas and wards, 2020 onward"
+   "detail": "58 cell(s) on community areas and wards, 2020 onward"
   },
   {
    "id": "W4",
    "check": "Geography-year value > 3x that geography's own 2020-2025 median",
    "status": "WARN",
-   "detail": "125 cell(s); by metric: alley_close_p50_d 57, close_p50_d 33, patch_p50_d 25, rpt_alder_share 8, fill_crew_share 2; e.g. community_area 4 CY2020 alley_close_p50_d; community_area 5 CY2020 alley_close_p50_d; community_area 6 CY2020 alley_close_p50_d"
+   "detail": "127 cell(s); by metric: alley_close_p50_d 57, close_p50_d 33, patch_p50_d 27, rpt_alder_share 8, fill_crew_share 2; e.g. community_area 4 CY2020 alley_close_p50_d; community_area 5 CY2020 alley_close_p50_d; community_area 6 CY2020 alley_close_p50_d"
   },
   {
    "id": "W5",
    "check": "data_currency more than 3 days older than snapshot_id",
    "status": "ok",
-   "detail": "currency=2026-09-25T19:05:08, snapshot_id=2026-09-26T004723Z (pull finished 2026-09-26T00:50:19.486451+00:00)"
+   "detail": "currency=2026-12-05T21:13:15, snapshot_id=2026-12-08T020529Z (pull finished 2026-12-08T02:27:43.456768+00:00)"
   },
   {
    "id": "W6",
@@ -403,37 +397,37 @@
    "id": "W7",
    "check": "community_area rpt_per_mi_chgcls: > 40% of published geographies non-zero",
    "status": "ok",
-   "detail": "long 3.9% of 77 (phi 10.7755); last 0.0% of 77 (phi 3.6066); ytd 4.0% of 75 (phi 3.5735)"
+   "detail": "long 3.9% of 77 (phi 10.7755); last 0.0% of 77 (phi 3.6066); ytd 4.0% of 75 (phi 2.9668)"
   },
   {
    "id": "W7",
    "check": "community_area fill_per_mi_chgcls: > 40% of published geographies non-zero",
    "status": "ok",
-   "detail": "long 5.2% of 77 (phi 8.2549); last 0.0% of 77 (phi 3.7805); ytd 0.0% of 77 (phi 1.9802)"
+   "detail": "long 5.2% of 77 (phi 8.2549); last 0.0% of 77 (phi 3.7805); ytd 0.0% of 77 (phi 1.7494)"
   },
   {
    "id": "W7",
    "check": "community_area close_le7_share_chgcls: > 40% of published geographies non-zero",
    "status": "ok",
-   "detail": "long 1.3% of 77 (phi 14.13); last 0.0% of 77 (phi 10.3878); ytd 1.3% of 75 (phi 3.6311)"
+   "detail": "long 1.3% of 77 (phi 14.13); last 0.0% of 77 (phi 10.3878); ytd 1.3% of 76 (phi 3.8712)"
   },
   {
    "id": "W7",
    "check": "ward2023 rpt_per_mi_chgcls: > 40% of published geographies non-zero",
    "status": "ok",
-   "detail": "long 0.0% of 50 (phi 19.6057); last 0.0% of 50 (phi 4.9452); ytd 4.0% of 50 (phi 4.3935)"
+   "detail": "long 0.0% of 50 (phi 19.6057); last 0.0% of 50 (phi 4.9452); ytd 6.0% of 50 (phi 3.5637)"
   },
   {
    "id": "W7",
    "check": "ward2023 fill_per_mi_chgcls: > 40% of published geographies non-zero",
    "status": "ok",
-   "detail": "long 0.0% of 50 (phi 15.2421); last 0.0% of 50 (phi 6.7877); ytd 0.0% of 50 (phi 2.1149)"
+   "detail": "long 0.0% of 50 (phi 15.2421); last 0.0% of 50 (phi 6.7877); ytd 0.0% of 50 (phi 2.0446)"
   },
   {
    "id": "W7",
    "check": "ward2023 close_le7_share_chgcls: > 40% of published geographies non-zero",
    "status": "ok",
-   "detail": "long 0.0% of 50 (phi 28.4153); last 0.0% of 50 (phi 15.797); ytd 8.0% of 50 (phi 5.2588)"
+   "detail": "long 0.0% of 50 (phi 28.4153); last 0.0% of 50 (phi 15.797); ytd 4.0% of 50 (phi 6.5299)"
   },
   {
    "id": "W8",
@@ -448,17 +442,24 @@
    "detail": "rho=0.748 over 23 winters W1999-W2021; Midway index uses wet_ft_days, fdd, prcp_in; by component {'wet_ft_days': 0.4807, 'fdd': 0.9872, 'prcp_in': 0.9002}"
   }
  ],
- "skipped": [],
+ "skipped": [
+  {
+   "id": "V1e",
+   "check": "Live portal drift since the pull",
+   "status": "SKIPPED",
+   "detail": "live portal query failed: RuntimeError"
+  }
+ ],
  "reconciliation": [
   {
    "metric": "fill_n",
    "year": 2019,
    "ours": 434689,
    "portal_at_pull": 434689,
-   "portal_live": 434689,
+   "portal_live": null,
    "reference": 434689,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -466,10 +467,10 @@
    "year": 2020,
    "ours": 371877,
    "portal_at_pull": 371877,
-   "portal_live": 371877,
+   "portal_live": null,
    "reference": 371877,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -477,10 +478,10 @@
    "year": 2021,
    "ours": 274918,
    "portal_at_pull": 274918,
-   "portal_live": 274918,
+   "portal_live": null,
    "reference": 274918,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -488,10 +489,10 @@
    "year": 2022,
    "ours": 489943,
    "portal_at_pull": 489943,
-   "portal_live": 489943,
+   "portal_live": null,
    "reference": 489943,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -499,10 +500,10 @@
    "year": 2023,
    "ours": 366510,
    "portal_at_pull": 366510,
-   "portal_live": 366510,
+   "portal_live": null,
    "reference": 366510,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -510,10 +511,10 @@
    "year": 2024,
    "ours": 319240,
    "portal_at_pull": 319240,
-   "portal_live": 319240,
+   "portal_live": null,
    "reference": 319240,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -521,21 +522,21 @@
    "year": 2025,
    "ours": 248541,
    "portal_at_pull": 248541,
-   "portal_live": 248541,
+   "portal_live": null,
    "reference": 248541,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
    "metric": "fill_n",
    "year": 2026,
-   "ours": 262135,
-   "portal_at_pull": 262135,
-   "portal_live": 262135,
+   "ours": 304316,
+   "portal_at_pull": 304316,
+   "portal_live": null,
    "reference": null,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": null
   },
   {
@@ -543,10 +544,10 @@
    "year": 2019,
    "ours": 84097,
    "portal_at_pull": 84097,
-   "portal_live": 84097,
+   "portal_live": null,
    "reference": 84097,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -554,10 +555,10 @@
    "year": 2020,
    "ours": 39967,
    "portal_at_pull": 39967,
-   "portal_live": 39967,
+   "portal_live": null,
    "reference": 39967,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -565,10 +566,10 @@
    "year": 2021,
    "ours": 38557,
    "portal_at_pull": 38557,
-   "portal_live": 38557,
+   "portal_live": null,
    "reference": 38557,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -576,10 +577,10 @@
    "year": 2022,
    "ours": 64138,
    "portal_at_pull": 64138,
-   "portal_live": 64138,
+   "portal_live": null,
    "reference": 64138,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -587,10 +588,10 @@
    "year": 2023,
    "ours": 49066,
    "portal_at_pull": 49066,
-   "portal_live": 49066,
+   "portal_live": null,
    "reference": 49066,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -598,10 +599,10 @@
    "year": 2024,
    "ours": 51243,
    "portal_at_pull": 51243,
-   "portal_live": 51243,
+   "portal_live": null,
    "reference": 51243,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
@@ -609,21 +610,21 @@
    "year": 2025,
    "ours": 44729,
    "portal_at_pull": 44729,
-   "portal_live": 44729,
+   "portal_live": null,
    "reference": 44729,
    "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": 0.0
   },
   {
    "metric": "phf_rows",
    "year": 2026,
-   "ours": 53684,
-   "portal_at_pull": 53684,
-   "portal_live": 53686,
+   "ours": 59703,
+   "portal_at_pull": 59792,
+   "portal_live": null,
    "reference": null,
-   "ours_vs_pull_pct": 0.0,
-   "live_vs_pull_pct": 0.0037,
+   "ours_vs_pull_pct": -0.1488,
+   "live_vs_pull_pct": null,
    "drift_vs_reference_pct": null
   }
  ],
@@ -744,17 +745,17 @@
    "metric": "alley_rpt_n",
    "period": "CY2026",
    "geo_type": "community_area",
-   "unassigned": 5,
-   "total": 6522,
-   "pct": 0.077
+   "unassigned": 8,
+   "total": 7519,
+   "pct": 0.106
   },
   {
    "metric": "alley_rpt_n",
    "period": "CY2026",
    "geo_type": "ward2023",
-   "unassigned": 5,
-   "total": 6522,
-   "pct": 0.077
+   "unassigned": 8,
+   "total": 7519,
+   "pct": 0.106
   },
   {
    "metric": "crew_n",
@@ -872,17 +873,17 @@
    "metric": "crew_n",
    "period": "CY2026",
    "geo_type": "community_area",
-   "unassigned": 120,
-   "total": 6832,
-   "pct": 1.756
+   "unassigned": 132,
+   "total": 7349,
+   "pct": 1.796
   },
   {
    "metric": "crew_n",
    "period": "CY2026",
    "geo_type": "ward2023",
-   "unassigned": 123,
-   "total": 6832,
-   "pct": 1.8
+   "unassigned": 134,
+   "total": 7349,
+   "pct": 1.823
   },
   {
    "metric": "fill_n",
@@ -1000,17 +1001,17 @@
    "metric": "fill_n",
    "period": "CY2026",
    "geo_type": "community_area",
-   "unassigned": 1901,
-   "total": 262135,
-   "pct": 0.725
+   "unassigned": 2038,
+   "total": 304316,
+   "pct": 0.67
   },
   {
    "metric": "fill_n",
    "period": "CY2026",
    "geo_type": "ward2023",
-   "unassigned": 1909,
-   "total": 262135,
-   "pct": 0.728
+   "unassigned": 2055,
+   "total": 304316,
+   "pct": 0.675
   },
   {
    "metric": "fill_wo_n",
@@ -1128,17 +1129,17 @@
    "metric": "fill_wo_n",
    "period": "CY2026",
    "geo_type": "community_area",
-   "unassigned": 144,
-   "total": 23459,
-   "pct": 0.614
+   "unassigned": 153,
+   "total": 28068,
+   "pct": 0.545
   },
   {
    "metric": "fill_wo_n",
    "period": "CY2026",
    "geo_type": "ward2023",
-   "unassigned": 146,
-   "total": 23459,
-   "pct": 0.622
+   "unassigned": 156,
+   "total": 28068,
+   "pct": 0.556
   },
   {
    "metric": "rpt_all_n",
@@ -1256,17 +1257,17 @@
    "metric": "rpt_all_n",
    "period": "CY2026",
    "geo_type": "community_area",
-   "unassigned": 374,
-   "total": 46028,
-   "pct": 0.813
+   "unassigned": 405,
+   "total": 51456,
+   "pct": 0.787
   },
   {
    "metric": "rpt_all_n",
    "period": "CY2026",
    "geo_type": "ward2023",
-   "unassigned": 381,
-   "total": 46028,
-   "pct": 0.828
+   "unassigned": 413,
+   "total": 51456,
+   "pct": 0.803
   },
   {
    "metric": "rpt_n",
@@ -1384,17 +1385,17 @@
    "metric": "rpt_n",
    "period": "CY2026",
    "geo_type": "community_area",
-   "unassigned": 281,
-   "total": 27352,
-   "pct": 1.027
+   "unassigned": 307,
+   "total": 30691,
+   "pct": 1.0
   },
   {
    "metric": "rpt_n",
    "period": "CY2026",
    "geo_type": "ward2023",
-   "unassigned": 284,
-   "total": 27352,
-   "pct": 1.038
+   "unassigned": 310,
+   "total": 30691,
+   "pct": 1.01
   },
   {
    "metric": "staff_n",
@@ -1513,7 +1514,7 @@
    "period": "CY2026",
    "geo_type": "community_area",
    "unassigned": 0,
-   "total": 327,
+   "total": 350,
    "pct": 0.0
   },
   {
@@ -1521,12 +1522,12 @@
    "period": "CY2026",
    "geo_type": "ward2023",
    "unassigned": 0,
-   "total": 327,
+   "total": 350,
    "pct": 0.0
   }
  ],
- "snapshot_id": "2026-09-26T004723Z",
- "data_currency": "2026-09-25T19:05:08",
+ "snapshot_id": "2026-12-08T020529Z",
+ "data_currency": "2026-12-05T21:13:15",
  "methods_version": "0.5.1",
  "has_census": true,
  "summary": {
@@ -1573,8 +1574,16 @@
    ],
    "open": [
     {
+     "id": "V1d",
+     "check": "Current partial year differs from its pull-time aggregate (within the V1c tolerance)"
+    },
+    {
      "id": "V3w",
      "check": "Geography loss over 1.0% (and within the V3 cap)"
+    },
+    {
+     "id": "W2",
+     "check": "Citywide crew_logged share of non-duplicate PHF moves > 10 pts from the prior year"
     },
     {
      "id": "W3",
@@ -1593,9 +1602,11 @@
      "check": "Midway vs O'Hare harshness: Spearman < 0.85 over reference winters"
     }
    ],
-   "open_count": 5,
+   "open_count": 7,
    "open_ids": [
+    "V1d",
     "V3w",
+    "W2",
     "W3",
     "W4",
     "W6",

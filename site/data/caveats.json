@@ -23,7 +23,7 @@
   "C-PATCH": "Time to patch covers only reports with a linked patch record. For those, the patch date equals the 311 closing time within a minute, so it is closing time on that subset, not a separate clock. Unsettled years are withheld.",
   "C-FILLS": "Potholes filled is the per-block count crews enter when they finish work. One report can lead to patching a whole block, so fills can exceed reports.",
   "C-EXTREME": "Some crew entries list 150+ potholes on one block. They’re kept as recorded, and they make up at least 10% of this area’s total for this year.",
-  "C-YTD": "2026 isn’t over. Year-to-date views compare Jan 1–Aug 31 in every year, and response times use only what was known by the same date each year.",
+  "C-YTD": "2026 isn’t over. Year-to-date views compare Jan 1–Oct 31 in every year, and response times use only what was known by the same date each year.",
   "C-2019": "2019 was the first full year of the current 311 system. Its records go unplaced and duplicate-flagged far more often than later years’, so it is published on its own and left out of every comparison.",
   "C-WARD-PRE2023": "Years before 2023-05-15 are shown on today’s ward map for comparison. This area was then split among different wards and alderpersons. These figures say nothing about any current alderperson.",
   "C-2023": "2023 straddles the ward remap. Reports before 2023-05-15 were made under the old boundaries.",

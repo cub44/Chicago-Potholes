@@ -1,6 +1,6 @@
 # Data dictionary and limitations
 
-<!-- gen:release -->Data release **2026-09-26** by Connor Ulrich Blandford, licensed under [CC BY 4.0](../LICENSE). Cite as: Blandford, Connor Ulrich. “Chicago potholes.” Data set, release 2026-09-26. connorblandford.com. https://connorblandford.com/data/chicago-potholes/. https://doi.org/10.5281/zenodo.22972211. Source snapshot: **2026-09-26**, holding records through **2026-09-25**; methods version **0.5.1**; coverage **2019 to 2026-08** in full-year and year-to-date periods, with a partial **CY2026** that runs to the last record.<!-- /gen:release -->
+<!-- gen:release -->Data release **2026-12-08** by Connor Ulrich Blandford, licensed under [CC BY 4.0](../LICENSE). Cite as: Blandford, Connor Ulrich. “Chicago potholes.” Data set, release 2026-12-08. connorblandford.com. https://connorblandford.com/data/chicago-potholes/. https://doi.org/10.5281/zenodo.22972211. Source snapshot: **2026-12-08**, holding records through **2026-12-05**; methods version **0.5.1**; coverage **2019 to 2026-10** in full-year and year-to-date periods, with a partial **CY2026** that runs to the last record.<!-- /gen:release -->
 
 Thirteen files, verified by `../checksums.sha256`. The map’s files are under `../site/`, verified by `../site/checksums.sha256`. `METHODS.md` in the repository
 root is the authority for every definition; this file is the working reference.
@@ -11,14 +11,14 @@ potholes are") is one the data cannot support.
 
 ## `potholes_long.csv`
 
-<!--n:potholes_long.csv-->77,274<!--/n--> rows, one per `(geo_type, geo_id, period, metric)`. That tuple is unique.
+<!--n:potholes_long.csv-->77,276<!--/n--> rows, one per `(geo_type, geo_id, period, metric)`. That tuple is unique.
 
 | Column | Values |
 |---|---|
 | `geo_type` | `city`, `community_area`, `ward2023`, `pov_quintile`, `race_group` |
 | `geo_id` | Community area number 1–77, ward number 1–50, `CHI` for the city, a stratum label, or `UNASSIGNED` / `EXCLUDED` |
 | `geo_name` | Display name — `Rogers Park`, `Ward 1`, `Chicago`, `Unassigned location`, `Excluded tracts`. The merged race stratum says what it holds: `No majority group (incl. majority-Asian tracts)` |
-| `period` | `CY2019`…`CY2026`, <!-- gen:ytd-period -->`YTD{YYYY}-08`<!-- /gen:ytd-period -->, pooled `CY2020-2022` / `CY2023-2025` / `CY2020-2025`, or a `CHG_{base}_{recent}` comparison. No pooled period or comparison includes 2019 |
+| `period` | `CY2019`…`CY2026`, <!-- gen:ytd-period -->`YTD{YYYY}-10`<!-- /gen:ytd-period -->, pooled `CY2020-2022` / `CY2023-2025` / `CY2020-2025`, or a `CHG_{base}_{recent}` comparison. No pooled period or comparison includes 2019 |
 | `metric` | One of the 46 below |
 | `value` | Empty when suppressed, withheld, blank by rule, or not reached. Counts are integers; `*_per_*` 2 decimals; `*_d` 1 decimal; `*_share` on a 0–1 scale with 4 decimals; `*_pct` and `*_pts` 1 decimal; `*_chgcls` an integer −2…2. The ending of the name decides: `rpt_per_mi_chg_pct` is a percentage (1 decimal), `close_le7_share_vscity_pts` percentage points (1 decimal) |
 | `n` | The count behind the figure. Always populated, **including on suppressed rows**, so you can see how thin a cell was |
@@ -85,7 +85,7 @@ rate across every area tested on that layer. METHODS §6.6.
 | Flag | Meaning |
 |---|---|
 | `PARTIAL_YEAR` | The calendar year has not ended. Not comparable to a full year |
-| `YTD` | A <!-- gen:ytd-window -->Jan 1–Aug 31<!-- /gen:ytd-window --> window, matched across years |
+| `YTD` | A <!-- gen:ytd-window -->Jan 1–Oct 31<!-- /gen:ytd-window --> window, matched across years |
 | `TRANSITION_2019` | Includes 2019, or compares against it (a blank 2020 `rpt_yoy_pct`). 2019 is the first full year of the current 311 system; duplicate flagging and entry practice differ from later years, and its records are misallocated at several times the later rate — see the limitation below |
 | `PRE2023_WARD` | A ward figure for a period ending before the 2023 remap, shown on today’s map, or a comparison that uses one |
 | `SPLIT_2023` | A ward figure for a period straddling the 2023-05-15 remap, or a comparison that uses one |
@@ -124,7 +124,7 @@ for community areas and for both stratum types, against the city’s 3,950.4391.
 Wards come to 3,938.9 mi, 0.29% low, because the ward boundaries do not tile
 the community-area union exactly; check V9 allows 0.5%.
 
-**`ward_legacy_mix.csv`** (<!--n:ward_legacy_mix.csv-->2,437<!--/n--> rows) — `ward2023`, `period`, `ward2015`,
+**`ward_legacy_mix.csv`** (<!--n:ward_legacy_mix.csv-->2,444<!--/n--> rows) — `ward2023`, `period`, `ward2015`,
 `share_of_rpt_n`. For each pre-remap period, which 2015-map wards a current ward
 is built from, weighted by where reports actually came from. Ward numbers only;
 no names anywhere.
@@ -158,7 +158,7 @@ decision, and every Gate 1 and Gate 2 check with status and detail. `summary`
 counts the checks the methods define, not their sub-checks. A failure that is
 published rather than fixed carries `accepted` with its reason.
 
-<!-- gen:validation -->Of the 15 build-blocking checks the methods define (V1–V15), 13 pass and 2 fail and are published rather than loosened. **V3** caps geography loss at 1.5% of each count in each year; 6 count-years exceed it: crew-logged records in 2021, 2022 and 2026, reports in 2019, staff-observed records in 2019 and reports including duplicates in 2019 (worst: crew-logged records in 2021, 2.16% on wards). **V7b** asks the survival-curve median to sit within 0.5 day of the median of closed reports alone where under 0.5% of reports are open; it misses in 12 of 2,398 cohorts, where counting the one or two open reports moves the median one report along, across a gap of more than half a day. An exact check (**V7c**) confirms the estimator in all 2,398 cohorts, those 12 included. 5 warning checks are open: V3w, geography loss between 1% and the 1.5% cap; W3, 56 area-years where crew entries of 150+ potholes make up 10% or more of fills; W4, 125 area-years above three times their own median, mostly alley closing times (57), street closing times (33) and patch times (25); W6, a race group too thin to stand alone, merged into “no majority” (majority-Asian tracts); W9, the Midway cross-check of the O’Hare winter score (ρ = 0.75 against a 0.85 target). 2 diagnostics miss their targets: D6, where 93.69% of reports lie within 100 ft of a street centerline against a 97% target (the rest count as unsnapped); D9, where the 311 ward field disagrees with the coordinates for 4.18% of pre-remap reports against a 2% trigger (placement never uses that field; the cause is not yet investigated). The winter score’s rank correlation with citywide reports is ρ = 0.2 over 2020–2025 (n = 6) and 0.5 with 2019 (n = 7); neither is distinguishable from zero (exact p = 0.71 and 0.27). Every result is in `qa_report.json`.<!-- /gen:validation -->
+<!-- gen:validation -->Of the 15 build-blocking checks the methods define (V1–V15), 13 pass and 2 fail and are published rather than loosened. **V3** caps geography loss at 1.5% of each count in each year; 6 count-years exceed it: crew-logged records in 2021, 2022 and 2026, reports in 2019, staff-observed records in 2019 and reports including duplicates in 2019 (worst: crew-logged records in 2021, 2.16% on wards). **V7b** asks the survival-curve median to sit within 0.5 day of the median of closed reports alone where under 0.5% of reports are open; it misses in 16 of 2,623 cohorts, where counting the one or two open reports moves the median one report along, across a gap of more than half a day. An exact check (**V7c**) confirms the estimator in all 2,623 cohorts, those 16 included. 7 warning checks are open: V1d, the current partial year’s rows differ from the portal’s count taken at the pull, within V1c’s tolerance (−0.15% on 2026 report rows); V3w, geography loss between 1% and the 1.5% cap; W2, a citywide crew-logged-share swing above 10 points; W3, 58 area-years where crew entries of 150+ potholes make up 10% or more of fills; W4, 127 area-years above three times their own median, mostly alley closing times (57), street closing times (33) and patch times (27); W6, a race group too thin to stand alone, merged into “no majority” (majority-Asian tracts); W9, the Midway cross-check of the O’Hare winter score (ρ = 0.75 against a 0.85 target). 2 diagnostics miss their targets: D6, where 93.67% of reports lie within 100 ft of a street centerline against a 97% target (the rest count as unsnapped); D9, where the 311 ward field disagrees with the coordinates for 4.18% of pre-remap reports against a 2% trigger (placement never uses that field; the cause is not yet investigated). The winter score’s rank correlation with citywide reports is ρ = 0.2 over 2020–2025 (n = 6) and 0.5 with 2019 (n = 7); neither is distinguishable from zero (exact p = 0.71 and 0.27). Every result is in `qa_report.json`.<!-- /gen:validation -->
 
 **`winter_harshness.csv`** (<!--n:winter_harshness.csv-->8<!--/n--> rows) — `winter`, `cy_period`, `ytd_period`,
 `wet_ft_days`, `ft_days`, `fdd`, `prcp_in`, `snow_in`, `z_wet_ft`, `z_fdd`,

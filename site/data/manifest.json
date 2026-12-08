@@ -1,8 +1,8 @@
 {
  "methods_version": "0.5.1",
- "snapshot_id": "2026-09-26T004723Z",
- "data_currency": "2026-09-25T19:05:08",
- "ytd_mm": "08",
+ "snapshot_id": "2026-12-08T020529Z",
+ "data_currency": "2026-12-05T21:13:15",
+ "ytd_mm": "10",
  "default_period": "CY2025",
  "files": {
   "areas.1fe0d73f.topo.json": {
@@ -15,16 +15,16 @@
    "bytes": 4139
   },
   "city_series.json": {
-   "bytes": 3912
+   "bytes": 3911
   },
   "context.92471398.topo.json": {
    "bytes": 47819
   },
   "values_cy.json": {
-   "bytes": 519978
+   "bytes": 520208
   },
   "values_ytd.json": {
-   "bytes": 351436
+   "bytes": 353053
   },
   "ward2015.6995a6fb.topo.json": {
    "bytes": 29457

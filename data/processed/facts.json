@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "project": "chicago-potholes",
- "release": "2026-09-26",
- "snapshot_date": "2026-09-26",
- "data_currency": "2026-09-25",
+ "release": "2026-12-08",
+ "snapshot_date": "2026-12-08",
+ "data_currency": "2026-12-05",
  "methods_version": "0.5.1",
  "coverage": {
   "download_start": "2019",
   "map_start": "2020",
-  "end": "2026-08",
-  "ytd_end": "08-31",
+  "end": "2026-10",
+  "ytd_end": "10-31",
   "default_period": "CY2025"
  },
  "generated_by": "pipeline export",
@@ -18,79 +18,79 @@
    "id": "sr_311",
    "name": "311 Service Requests (pothole codes PHF and PHB) (City of Chicago data portal, v6vf-nfxy)",
    "url": "https://data.cityofchicago.org/d/v6vf-nfxy",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "patched",
    "name": "Potholes Patched (City of Chicago data portal, wqdh-9gek)",
    "url": "https://data.cityofchicago.org/d/wqdh-9gek",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "wards_2023",
    "name": "Boundaries - Wards (2023-) (City of Chicago data portal, p293-wvbd)",
    "url": "https://data.cityofchicago.org/d/p293-wvbd",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "wards_2015",
    "name": "Boundaries - Wards (2015-2023) (City of Chicago data portal, k9yb-bpqx)",
    "url": "https://data.cityofchicago.org/d/k9yb-bpqx",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "community_areas",
    "name": "Boundaries - Community Areas (City of Chicago data portal, igwz-8jzy)",
    "url": "https://data.cityofchicago.org/d/igwz-8jzy",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "centerlines",
    "name": "Street Center Lines (City of Chicago data portal, pr57-gg9e)",
    "url": "https://data.cityofchicago.org/d/pr57-gg9e",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "census_pl_2020",
    "name": "2020 Census P.L. 94-171 redistricting tables (U.S. Census Bureau)",
    "url": "https://api.census.gov/data/2020/dec/pl",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "acs_2023",
    "name": "American Community Survey 5-year tract tables, 2023 vintage",
    "url": "https://api.census.gov/data/2023/acs/acs5",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "tiger_2020",
    "name": "TIGER/Line 2020 tract geometry (U.S. Census Bureau)",
    "url": "https://www2.census.gov/geo/tiger/",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "ghcnd_ohare",
    "name": "NOAA GHCN-Daily, O'Hare (USW00094846), via the NCEI Access Data Service",
    "url": "https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:USW00094846/detail",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "ghcnd_midway",
    "name": "NOAA GHCN-Daily, Midway (USW00014819), via the NCEI Access Data Service",
    "url": "https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:USW00014819/detail",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   },
   {
    "id": "ghcnd",
    "name": "Global Historical Climatology Network – Daily (GHCN-Daily), NOAA NCEI",
    "url": "https://doi.org/10.7289/V5D21VHZ",
-   "pulled": "2026-09-26"
+   "pulled": "2026-12-08"
   }
  ],
  "facts": {
   "published_figures": {
-   "value": 77274,
-   "display": "77,274",
+   "value": 77276,
+   "display": "77,276",
    "label": "Published figures",
    "definition": "Rows of potholes_long.csv, one per place, period and measure.",
    "source_file": "potholes_long.csv",
@@ -102,7 +102,7 @@
    "unit": "figures"
   },
   "long_csv_mb": {
-   "value": 5.366172,
+   "value": 5.363108,
    "display": "5.4 MB",
    "label": "Size of potholes_long.csv",
    "definition": "Its size in bytes divided by 1,000,000.",
@@ -187,10 +187,10 @@
    "unit": "winters"
   },
   "ytd_window": {
-   "value": 8,
-   "display": "Jan 1–Aug 31",
+   "value": 10,
+   "display": "Jan 1–Oct 31",
    "label": "Year-to-date window",
-   "definition": "The days every YTD{YYYY}-08 period covers in its own year, January 1 through the end of month 08; the value is that month, the last full month that ended at least 7 days before the data currency.",
+   "definition": "The days every YTD{YYYY}-10 period covers in its own year, January 1 through the end of month 10; the value is that month, the last full month that ended at least 7 days before the data currency.",
    "source_file": "potholes_long.csv",
    "sources": [
     "sr_311"
@@ -235,10 +235,10 @@
    "unit": "days"
   },
   "rpt_patched_share_cy2025": {
-   "value": 71.21,
-   "display": "71.2%",
+   "value": 71.12,
+   "display": "71.1%",
    "label": "Reports with a recorded patch, 2025",
-   "definition": "Share of completed 2025 reports with a linked Potholes Patched record (rpt_patched_share 0.7121).",
+   "definition": "Share of completed 2025 reports with a linked Potholes Patched record (rpt_patched_share 0.7112).",
    "source_file": "potholes_long.csv",
    "sources": [
     "sr_311",
@@ -248,10 +248,10 @@
    "unit": "percent"
   },
   "rpt_patched_share_cy2024": {
-   "value": 76.68,
+   "value": 76.67,
    "display": "76.7%",
    "label": "Reports with a recorded patch, 2024",
-   "definition": "Share of completed 2024 reports with a linked Potholes Patched record (rpt_patched_share 0.7668).",
+   "definition": "Share of completed 2024 reports with a linked Potholes Patched record (rpt_patched_share 0.7667).",
    "source_file": "potholes_long.csv",
    "sources": [
     "sr_311",
@@ -261,7 +261,7 @@
    "unit": "percent"
   },
   "rpt_patched_share_cy2025_approx": {
-   "value": 71.21,
+   "value": 71.12,
    "display": "71%",
    "label": "Reports with a recorded patch, 2025, rounded",
    "definition": "The same share to the nearest percent.",
@@ -387,8 +387,8 @@
    "unit": "percent"
   },
   "patch_linked_pairs": {
-   "value": 234966,
-   "display": "234,966",
+   "value": 239305,
+   "display": "239,305",
    "label": "Linked patch–report pairs",
    "definition": "D4's n: the linked pairs tested.",
    "source_file": "qa_report.json",
@@ -423,11 +423,11 @@
    "rounding": null,
    "unit": "areas"
   },
-  "alley_close_withheld_ytd2025_08": {
-   "value": 31,
-   "display": "31",
-   "label": "Community areas with alley closing time withheld, 2025-01 to 2025-08",
-   "definition": "alley_close_p50_d rows for YTD2025-08 that are blank under the minimum-n rule, of 76 community areas with a row.",
+  "alley_close_withheld_ytd2025_10": {
+   "value": 26,
+   "display": "26",
+   "label": "Community areas with alley closing time withheld, 2025-01 to 2025-10",
+   "definition": "alley_close_p50_d rows for YTD2025-10 that are blank under the minimum-n rule, of 76 community areas with a row.",
    "source_file": "potholes_long.csv",
    "sources": [
     "sr_311"
@@ -435,11 +435,11 @@
    "rounding": null,
    "unit": "areas"
   },
-  "alley_close_withheld_ytd2026_08": {
-   "value": 25,
-   "display": "25",
-   "label": "Community areas with alley closing time withheld, 2026-01 to 2026-08",
-   "definition": "alley_close_p50_d rows for YTD2026-08 that are blank under the minimum-n rule, of 76 community areas with a row.",
+  "alley_close_withheld_ytd2026_10": {
+   "value": 18,
+   "display": "18",
+   "label": "Community areas with alley closing time withheld, 2026-01 to 2026-10",
+   "definition": "alley_close_p50_d rows for YTD2026-10 that are blank under the minimum-n rule, of 76 community areas with a row.",
    "source_file": "potholes_long.csv",
    "sources": [
     "sr_311"
